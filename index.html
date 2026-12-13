@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой школьный дневник</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px;
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    h1 { font-size: 27px; }
+    .subtitle { color: #aab6c8; }
+    .card {
+      background: #1d2a3d;
+      border-radius: 17px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+    .item {
+      display: block;
+      width: 100%;
+      padding: 17px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 12px;
+      background: #30425c;
+      color: white;
+      font-size: 16px;
+      text-align: left;
+    }
+    .item:active { background: #405c80; }
+    .content { color: #c1ccdc; line-height: 1.6; }
+    .hidden { display: none; }
+    .tag { color: #82b8ff; }
+  </style>
+</head>
+<body>
+  <h1>📚 Мой дневник</h1>
+  <p class="subtitle">Твой личный школьный помощник</p>
+
+  <section class="card">
+    <h2>Главное меню</h2>
+    <button class="item" onclick="showPage('homework')">
+      📚 Домашние задания
+    </button>
+    <button class="item" onclick="showPage('schedule')">
+      🗓 Расписание
+    </button>
+  </section>
+
+  <section class="card hidden" id="homework">
+    <button class="item" onclick="showPage('menu')">← Назад</button>
+    <h2>📚 Домашние задания</h2>
+    <p class="content">Здесь будут автоматически появляться твои домашние задания из Schools.by.</p>
+    <p class="tag">Подключение пока не настроено.</p>
+  </section>
+
+  <section class="card hidden" id="schedule">
+    <button class="item" onclick="showPage('menu')">← Назад</button>
+    <h2>🗓 Расписание</h2>
+    <p class="content">Здесь будет отображаться твоё расписание из Schools.by.</p>
+    <p class="tag">Подключение пока не настроено.</p>
+  </section>
+
+  <script>
+    function showPage(page) {
+      document.querySelectorAll('section').forEach(
+        section => section.classList.add('hidden')
+      );
+      if (page === 'menu') {
+        document.querySelector('section').classList.remove('hidden');
+      } else {
+        document.getElementById(page).classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
